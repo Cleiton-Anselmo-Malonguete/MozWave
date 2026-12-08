@@ -34,7 +34,7 @@ async def register(schema:CreateUserSchema):
 @auth_router.post('/register_admin')
 async def register_admin(schema:CreateUserSchema):
     try:
-        user = create_user_admin(
+        user = create_user(
             user_uow=UserSQLUOW(session=get_session()), hash=Hash(), name=schema.name,number = schema.number,password= schema.password
         )
     except UserAlreadyExitError as erro:
